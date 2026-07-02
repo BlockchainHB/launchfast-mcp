@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "launchfast": {
+      "command": "npx",
+      "args": ["-y", "@launchfast/mcp"],
+      "env": {
+        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
+      }
+    }
+  }
+}

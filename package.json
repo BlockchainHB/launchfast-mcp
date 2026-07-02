@@ -1,0 +1,61 @@
+{
+  "name": "@launchfast/mcp",
+  "version": "2.0.0",
+  "description": "Launch Fast remote MCP bridge for Amazon FBA product research, seller analytics, Brand Analytics, Amazon Ads, IP checks, supplier research, and rank tracking.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "launchfast-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "docs",
+    "examples",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "prepare": "npm run build",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "launchfast",
+    "amazon",
+    "amazon-fba",
+    "amazon-ads",
+    "brand-analytics",
+    "seller-central",
+    "product-research",
+    "keyword-research",
+    "supplier-research",
+    "rank-tracking",
+    "ecommerce"
+  ],
+  "author": "Launch Fast",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BlockchainHB/launchfast-mcp.git"
+  },
+  "homepage": "https://launchfastlegacyx.com",
+  "bugs": {
+    "url": "https://github.com/BlockchainHB/launchfast-mcp/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.2"
+  }
+}

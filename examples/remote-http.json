@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "launchfast": {
+      "type": "http",
+      "url": "https://launchfastlegacyx.com/api/mcp/server",
+      "headers": {
+        "X-LaunchFast-API-Key": "lf_your_api_key_here"
+      }
+    }
+  }
+}
