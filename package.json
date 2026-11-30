@@ -1,7 +1,7 @@
 {
   "name": "@launchfast/mcp",
   "version": "2.0.0",
-  "description": "Launch Fast remote MCP bridge for Amazon FBA product research, seller analytics, Brand Analytics, Amazon Ads, IP checks, supplier research, and rank tracking.",
+  "description": "Old local stdio bridge for Launch Fast MCP. Connect to the remote server at https://launchfastlegacyx.com/api/mcp/server with OAuth instead.",
   "type": "module",
   "main": "./dist/index.js",
   "bin": {

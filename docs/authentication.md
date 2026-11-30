@@ -1,47 +1,29 @@
 # Authentication
 
-Launch Fast MCP supports two connection styles.
-
-## Remote MCP
-
-Clients with native remote MCP support can connect directly:
+Connect your AI app to the remote server:
 
 ```text
 https://launchfastlegacyx.com/api/mcp/server
 ```
 
-Manual clients can authenticate with:
+## OAuth sign-in
 
-```http
-X-LaunchFast-API-Key: lf_your_api_key_here
-```
+Your AI app opens a Launch Fast sign-in page in the browser. You sign in,
+choose which permissions the app gets, and verify with your authenticator app
+for Amazon tools. The AI app never sees your Launch Fast password. Claude,
+ChatGPT, Codex, Claude Code and most other AI apps use this sign-in.
 
-## Local Stdio Bridge
+## API keys
 
-Clients that only support local stdio MCP servers can run this package with
-`npx`:
+Apps that cannot sign in with OAuth can use a Launch Fast API key from
+**Settings > MCP & API keys**. API keys cannot make Amazon Ads changes. Use
+OAuth when your app supports it.
 
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
-    }
-  }
-}
-```
+Full details, including how long Amazon access lasts:
+https://docs.launchfastlegacyx.com/mcp/authentication
 
-## Account Requirements
+## Account requirements
 
-Launch Fast MCP access requires an active Launch Fast account with MCP access.
-Amazon seller reporting, Brand Analytics, and Amazon Ads tools require the
-corresponding Amazon accounts to be connected inside Launch Fast.
-
-## Secret Handling
-
-Do not commit API keys. Use environment variables or your MCP client's secret
-storage.
+MCP is part of the paid Launch Fast Growth and Scale plans. Amazon sales,
+Brand Analytics and Amazon Ads tools also need Seller Central or Amazon Ads
+connected in Launch Fast, and an authenticator app on your Launch Fast account.

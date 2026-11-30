@@ -14,8 +14,9 @@ https://launchfastlegacyx.com/api/mcp/server
 
 Streamable HTTP with OAuth sign-in. Your AI app opens a Launch Fast sign-in
 page in the browser, you choose which permissions it gets, and it never sees
-your Launch Fast password. No API key, no Amazon API credentials and nothing to
-install.
+your Launch Fast password. No API key or Amazon API credentials are needed,
+and there is nothing to install. Apps that cannot sign in with OAuth can use
+a Launch Fast API key instead: see [docs/authentication.md](docs/authentication.md).
 
 MCP is part of the paid Launch Fast Growth and Scale plans.
 
@@ -50,8 +51,9 @@ codex mcp login launchfast
 
 Any app that supports remote MCP servers with OAuth works, including Cursor,
 VS Code, Grok, Perplexity and Gemini CLI. Add the server URL and sign in when
-the app asks. Step-by-step setup for each app:
-https://docs.launchfastlegacyx.com/mcp/getting-started
+the app asks. Example configs for Cursor and VS Code are in
+[examples/](examples/). Launch Fast **Settings > MCP & API keys** shows the
+steps for each app.
 
 ## What it does
 
@@ -64,7 +66,7 @@ https://docs.launchfastlegacyx.com/mcp/getting-started
 | Amazon Ads reports | Sponsored Products reports and diagnostics | Amazon Ads |
 | Amazon Ads changes | Bids, budgets, status, keywords, new campaigns and undo | Amazon Ads |
 
-Every tool, with its cost and permission:
+The 36 tools: [docs/tools.md](docs/tools.md). Each tool's cost and permission:
 https://docs.launchfastlegacyx.com/mcp/tools
 
 Most tools only read data. The Amazon Ads change tools change your Sponsored
