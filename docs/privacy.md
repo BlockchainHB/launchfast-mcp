@@ -1,11 +1,8 @@
 # Privacy
 
-Launch Fast MCP only returns data available to the authenticated Launch Fast
-user and their connected accounts.
-
-The public bridge in this repository does not store user data. It forwards MCP
-requests to the hosted Launch Fast MCP endpoint using the user's configured
-Launch Fast API key.
+Launch Fast MCP only returns data available to the signed-in Launch Fast user
+and the Amazon accounts they connected in Launch Fast. Each AI app gets only
+the permissions the user chose when signing in.
 
 For full policy details, see:
 
