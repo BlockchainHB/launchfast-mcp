@@ -1,15 +1,17 @@
 # Security
 
-Launch Fast MCP connects AI clients to a hosted Launch Fast endpoint. This
-repository is a public bridge and documentation package. It does not contain
-the production Launch Fast application source code, provider credentials,
-database schema, or private Amazon integration logic.
+Launch Fast MCP is a hosted remote server at
+`https://launchfastlegacyx.com/api/mcp/server`. This repository holds its
+public documentation and an old local bridge. It does not contain the Launch
+Fast application source code, provider credentials, database schema or Amazon
+integration logic.
 
 ## Reporting
 
-Please report security issues privately through:
+Please report security issues privately:
 
-- Support: https://launchfastlegacyx.com/contact
+- Email: admin@launchfastlegacyx.com
+- security.txt: https://launchfastlegacyx.com/.well-known/security.txt
 - GitHub Security Advisories: https://github.com/BlockchainHB/launchfast-mcp/security/advisories/new
 
 Do not open public issues for vulnerabilities, leaked credentials, or account
@@ -17,11 +19,6 @@ data exposure.
 
 ## Secrets
 
-Never commit Launch Fast API keys or provider credentials. Use environment
-variables or your MCP client's secret storage.
-
-Expected local environment variable:
-
-```bash
-LAUNCHFAST_API_KEY=lf_your_api_key_here
-```
+Connect with OAuth sign-in so no secret is stored in your MCP client. If you
+use a Launch Fast API key, never commit it. Keep it in your MCP client's secret
+storage.

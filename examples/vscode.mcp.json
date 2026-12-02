@@ -1,11 +1,8 @@
 {
   "servers": {
     "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
+      "type": "http",
+      "url": "https://launchfastlegacyx.com/api/mcp/server"
     }
   }
 }

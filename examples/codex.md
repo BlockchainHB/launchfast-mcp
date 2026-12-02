@@ -1,34 +1,12 @@
 # Codex Setup
 
-Use the hosted Launch Fast MCP endpoint when your client supports remote HTTP
-MCP servers:
+Add the Launch Fast server, then sign in. The second command opens your
+browser to sign in to Launch Fast with OAuth.
 
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "type": "http",
-      "url": "https://launchfastlegacyx.com/api/mcp/server",
-      "headers": {
-        "X-LaunchFast-API-Key": "lf_your_api_key_here"
-      }
-    }
-  }
-}
+```bash
+codex mcp add launchfast --url https://launchfastlegacyx.com/api/mcp/server
+codex mcp login launchfast
 ```
 
-Use the local stdio bridge for clients that require a local command:
-
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
-    }
-  }
-}
-```
+The ChatGPT desktop app, the Codex CLI and the IDE extension share this setup.
+Full steps: https://docs.launchfastlegacyx.com/mcp/getting-started#codex

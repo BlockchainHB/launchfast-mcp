@@ -1,185 +1,110 @@
 # Launch Fast MCP
 
-Launch Fast MCP connects AI assistants to Amazon FBA research and seller
-analytics through the Model Context Protocol.
+Launch Fast MCP is a remote MCP server for Amazon sellers. It connects Claude,
+ChatGPT, Codex, Claude Code, Cursor and other AI apps to Amazon market and
+product research, your Amazon Seller Central data and your Amazon Ads account.
 
-Use it to research product opportunities, inspect keyword demand, find supplier
-options, check trademark and patent risk, review rank tracking, analyze Amazon
-seller reporting, inspect Brand Analytics, and diagnose Amazon Ads performance.
+Full documentation: https://docs.launchfastlegacyx.com/mcp
 
-## What It Does
-
-- Product research for Amazon FBA niches and product ideas
-- Amazon keyword research for ASINs, opportunities, and competitor gaps
-- Supplier research for sourcing and Alibaba-style supplier comparison
-- IP checks for trademark and patent launch risk
-- Rank tracking lookup and ASIN tracking management
-- Amazon seller sales, inventory, and finance reporting
-- Amazon Brand Analytics query, search term, and catalog performance
-- Amazon Ads campaign, product, targeting, search term, entity graph, and diagnostics analysis
-
-## Hosted Endpoint
-
-Launch Fast runs as a hosted remote MCP server:
+## Server URL
 
 ```text
 https://launchfastlegacyx.com/api/mcp/server
 ```
 
-Authentication requires a Launch Fast account with MCP access.
+Streamable HTTP with OAuth sign-in. Your AI app opens a Launch Fast sign-in
+page in the browser, you choose which permissions it gets, and it never sees
+your Launch Fast password. No API key or Amazon API credentials are needed,
+and there is nothing to install. Apps that cannot sign in with OAuth can use
+a Launch Fast API key instead: see [docs/authentication.md](docs/authentication.md).
 
-Manual MCP clients can use a Launch Fast API key:
+MCP is part of the paid Launch Fast Growth and Scale plans.
+
+## Connect
+
+### Claude
+
+In Claude, open **Customize > Connectors**, choose **+ Add**, then **Add custom
+connector**. Paste the server URL, choose **Register automatically** for the
+OAuth client, and sign in to Launch Fast.
+
+### ChatGPT
+
+Go to `chatgpt.com/plugins`, choose **+**, then **Add custom MCP server**. Paste
+the server URL, choose **OAuth**, and sign in to Launch Fast.
+
+### Claude Code
 
 ```bash
-LAUNCHFAST_API_KEY=lf_your_api_key_here
+claude mcp add --transport http --scope user launchfast https://launchfastlegacyx.com/api/mcp/server
+claude mcp login launchfast
 ```
 
-Clients with native remote MCP support should connect directly to the hosted
-endpoint. Clients that only support local stdio servers can use this package as
-a local bridge.
+### Codex
 
-## Install
-
-### Claude Desktop
-
-Add this to `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
-    }
-  }
-}
+```bash
+codex mcp add launchfast --url https://launchfastlegacyx.com/api/mcp/server
+codex mcp login launchfast
 ```
 
-### Cursor
+### Other apps
 
-Add this to `.cursor/mcp.json`:
+Any app that supports remote MCP servers with OAuth works, including Cursor,
+VS Code, Grok, Perplexity and Gemini CLI. Add the server URL and sign in when
+the app asks. Example configs for Cursor and VS Code are in
+[examples/](examples/). Launch Fast **Settings > MCP & API keys** shows the
+steps for each app.
 
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
-    }
-  }
-}
-```
+## What it does
 
-### VS Code
-
-Add this to `.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "launchfast": {
-      "command": "npx",
-      "args": ["-y", "@launchfast/mcp"],
-      "env": {
-        "LAUNCHFAST_API_KEY": "lf_your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-### Claude Code or Other HTTP MCP Clients
-
-If your client supports remote HTTP MCP servers, prefer the hosted endpoint:
-
-```json
-{
-  "mcpServers": {
-    "launchfast": {
-      "type": "http",
-      "url": "https://launchfastlegacyx.com/api/mcp/server",
-      "headers": {
-        "X-LaunchFast-API-Key": "lf_your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-## Tools
-
-Launch Fast exposes 18 MCP tools:
-
-| Tool | Capability | Safety |
+| Group | What it covers | Amazon connection |
 | --- | --- | --- |
-| `research_products` | Amazon product and niche research | Read-only |
-| `amazon_keyword_research` | ASIN keyword research, opportunities, and gap analysis | Read-only |
-| `supplier_research` | Supplier discovery and sourcing comparison | Read-only |
-| `rank_tracker_lookup` | Read tracked ASINs and keyword rankings | Read-only |
-| `rank_tracker_manage` | Track or untrack ASINs in Rank Tracker | Write-capable |
-| `ip_check_lookup` | Trademark and patent risk checks | Read-only |
-| `amazon_sales_lookup` | Amazon seller sales performance | Read-only |
-| `amazon_inventory_lookup` | Amazon inventory and SKU health | Read-only |
-| `amazon_finance_lookup` | Amazon finance events, fees, refunds, and settlements | Read-only |
-| `amazon_brand_query_performance_lookup` | Brand Analytics query performance | Read-only |
-| `amazon_brand_search_terms_lookup` | Brand Analytics search terms intelligence | Read-only |
-| `amazon_brand_search_catalog_performance_lookup` | Brand Analytics catalog performance | Read-only |
-| `amazon_ads_product_performance_lookup` | Amazon Ads advertised product performance | Read-only |
-| `amazon_ads_targeting_performance_lookup` | Amazon Ads targeting and keyword performance | Read-only |
-| `amazon_ads_search_term_performance_lookup` | Amazon Ads search term performance | Read-only |
-| `amazon_ads_campaign_performance_lookup` | Amazon Ads campaign performance | Read-only |
-| `amazon_ads_entity_graph_lookup` | Amazon Ads campaign/ad group/ad/keyword/target graph | Read-only |
-| `amazon_ads_performance_diagnostics` | Amazon Ads performance diagnostics | Read-only |
+| Research | Markets, products, Best Sellers, keywords, suppliers and research runs | Not needed |
+| Rank tracking | Tracked ASINs and their keyword ranks | Not needed |
+| Saving | Saved keyword researches and your Launch List | Not needed |
+| Amazon account | Sales, inventory, finance and Brand Analytics | Seller Central |
+| Amazon Ads reports | Sponsored Products reports and diagnostics | Amazon Ads |
+| Amazon Ads changes | Bids, budgets, status, keywords, new campaigns and undo | Amazon Ads |
 
-Full tool notes: [docs/tools.md](docs/tools.md)
+The 36 tools: [docs/tools.md](docs/tools.md). Each tool's cost and permission:
+https://docs.launchfastlegacyx.com/mcp/tools
 
-## Example Prompts
+Most tools only read data. The Amazon Ads change tools change your Sponsored
+Products ads right away. Each change is recorded in Launch Fast and can be
+undone. Launch Fast MCP does not place orders, edit listings, change prices,
+issue refunds or contact customers.
+
+## Example prompts
 
 ```text
-Research the Amazon market for silicone cooking utensils and find the strongest opportunities.
+Find kitchen markets under $25 that are growing and not dominated by big brands.
 ```
 
 ```text
-Analyze keyword opportunities for ASIN B08N5WRWNW.
+Which keywords am I missing in my garlic press keyword research?
 ```
 
 ```text
-Look at my Amazon Ads search terms from the last 30 days and identify wasted spend.
+Diagnose my Sponsored Products for the last 30 days and show me the wasted spend.
 ```
 
 ```text
-Check whether "AquaGrip bottle handle" has trademark or patent risk before launch.
+Start tracking B0FQ5JMQ9X and show me where it ranks.
 ```
 
-```text
-Show my Amazon inventory risks and slow-moving SKUs.
-```
+## The old npm bridge
 
-## Development
-
-```bash
-npm install
-npm run build
-LAUNCHFAST_API_KEY=lf_your_api_key_here npm run dev
-```
-
-The public package is intentionally a bridge and tool catalog. The hosted
-Launch Fast application owns authentication, account authorization, provider
-integrations, billing access checks, rate limits, and private data processing.
+Earlier versions of this repo published a local stdio bridge
+(`npx -y launchfast-mcp` or `@launchfast/mcp`) that used a Launch Fast API key.
+It is no longer the way to connect: its tool list is from the first version of
+the server. Connect to the server URL above instead.
 
 ## Links
 
+- Documentation: https://docs.launchfastlegacyx.com/mcp
 - Website: https://launchfastlegacyx.com
-- MCP docs: https://docs.launchfastlegacyx.com/mcp
 - Privacy: https://launchfastlegacyx.com/privacy
-- Support: https://launchfastlegacyx.com/contact
-- GitHub: https://github.com/BlockchainHB/launchfast-mcp
+- Support: admin@launchfastlegacyx.com
 
 ## License
 

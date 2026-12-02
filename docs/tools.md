@@ -1,129 +1,42 @@
-# Tool Catalog
+# Tools
 
-Launch Fast MCP exposes a focused Amazon FBA and seller intelligence toolset.
+Launch Fast MCP has 36 tools. Full details, with the cost and permission of
+each tool: https://docs.launchfastlegacyx.com/mcp/tools
 
-Most tools are read-only. `rank_tracker_manage` is write-capable because it can
-add or remove ASINs from Launch Fast Rank Tracker.
+Most tools only read data. `research_market`, `research_product`,
+`research_keywords` and `research_suppliers` start paid research (1 credit).
+`rank_tracker_manage`, `save_keyword_research` and `save_to_launch_list` change
+your Launch Fast account. The seven Amazon Ads change tools change your
+Sponsored Products ads, and each change can be undone.
 
-## Product And Market Research
+## Research (no Amazon connection needed)
 
-### `research_products`
+- `find_markets`, `get_market`, `research_market`
+- `find_products`, `find_best_sellers`, `get_product`, `research_product`
+- `research_keywords`, `get_keyword_research`
+- `find_suppliers`, `research_suppliers`
+- `get_job`
 
-Analyze an Amazon product idea or keyword with market size, competition,
-product examples, and trend context.
+## Rank tracking and saving
 
-Best for:
+- `rank_tracker_lookup`, `rank_tracker_manage`
+- `save_keyword_research`, `save_to_launch_list`
 
-- validating product ideas
-- comparing niches
-- finding product examples
-- reviewing market demand and competition
+## Amazon account (Seller Central)
 
-### `amazon_keyword_research`
+- `amazon_sales_lookup`, `amazon_inventory_lookup`, `amazon_finance_lookup`
+- `amazon_brand_query_performance_lookup`, `amazon_brand_search_terms_lookup`,
+  `amazon_brand_search_catalog_performance_lookup`
 
-Research Amazon keyword demand for one or more ASINs.
+## Amazon Ads reports
 
-Best for:
+- `amazon_ads_campaign_performance_lookup`, `amazon_ads_product_performance_lookup`
+- `amazon_ads_targeting_performance_lookup`, `amazon_ads_search_term_performance_lookup`
+- `amazon_ads_entity_graph_lookup`, `amazon_ads_performance_diagnostics`
 
-- competitor keyword research
-- search volume and ranking analysis
-- listing optimization
-- PPC keyword planning
-- keyword gap analysis
+## Amazon Ads changes
 
-### `supplier_research`
-
-Find supplier options for a product idea and compare sourcing signals.
-
-Best for:
-
-- supplier discovery
-- MOQ and price comparison
-- sourcing feasibility checks
-- shortlisting manufacturers
-
-## Rank Tracking
-
-### `rank_tracker_lookup`
-
-Read tracked ASINs and inspect keyword ranking data.
-
-### `rank_tracker_manage`
-
-Add or remove ASINs from Rank Tracker.
-
-This is the only write-capable tool in the public catalog.
-
-## IP Checks
-
-### `ip_check_lookup`
-
-Check trademark and patent risk before launch, or run a combined conflict
-review for a keyword or product concept.
-
-## Amazon Seller Reporting
-
-These tools require the user's Amazon account to be connected in Launch Fast.
-
-### `amazon_sales_lookup`
-
-Inspect Amazon sales performance, orders, revenue, and product-level sales
-trends.
-
-### `amazon_inventory_lookup`
-
-Inspect inventory status, FBA stock levels, SKU health, and fulfillment
-availability.
-
-### `amazon_finance_lookup`
-
-Inspect financial events, refunds, fees, settlements, and account-level finance
-trends.
-
-## Brand Analytics
-
-These tools require Brand Analytics availability for the connected account.
-
-### `amazon_brand_query_performance_lookup`
-
-Inspect query performance from Amazon Brand Analytics.
-
-### `amazon_brand_search_terms_lookup`
-
-Inspect search terms, click share, conversion share, and competitive demand.
-
-### `amazon_brand_search_catalog_performance_lookup`
-
-Inspect catalog performance by ASIN, query, clicks, carts, and purchases.
-
-## Amazon Ads
-
-These tools require a connected Amazon Ads account.
-
-### `amazon_ads_product_performance_lookup`
-
-Analyze advertised product performance.
-
-### `amazon_ads_targeting_performance_lookup`
-
-Analyze keyword, product target, match type, bid, spend, sales, and ACOS.
-
-### `amazon_ads_search_term_performance_lookup`
-
-Analyze customer search terms and identify wasted spend or scaling
-opportunities.
-
-### `amazon_ads_campaign_performance_lookup`
-
-Analyze campaign performance across spend, clicks, sales, ACOS, ROAS, and
-conversion trends.
-
-### `amazon_ads_entity_graph_lookup`
-
-Inspect campaign structure across campaigns, ad groups, ads, keywords, targets,
-and related entities.
-
-### `amazon_ads_performance_diagnostics`
-
-Run deterministic diagnostics for budget, bid, targeting, conversion, and
-wasted-spend issues.
+- `get_ad_changes`
+- `set_ad_bids`, `set_ad_budgets`, `set_ad_status`
+- `add_ad_keywords`, `add_negative_keywords`, `create_ad_campaign`
+- `undo_ad_change`
